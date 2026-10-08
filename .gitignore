@@ -1,0 +1,22 @@
+# Build output / Java
+*.class
+*.log
+out/
+target/
+bin/
+backup/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local env overrides (DB password, etc.)
+.env
+config.local.properties
+backend/config.properties

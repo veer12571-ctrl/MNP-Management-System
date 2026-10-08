@@ -1,0 +1,28 @@
+# MNP Management System — optional Docker setup (MySQL only).
+# Backend still runs via start-all.bat / start-all.sh with DB_URL/DB_USER/DB_PASS pointed here.
+# Usage:
+#   docker compose up -d
+#   # then in backend/config.properties: db.url=jdbc:mysql://localhost:3307/mnp_system db.user=mnp db.pass=mnp123
+#   # or set env: DB_URL=jdbc:mysql://localhost:3307/mnp_system DB_USER=mnp DB_PASS=mnp123
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: mnp-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: mnp_system
+      MYSQL_USER: mnp
+      MYSQL_PASSWORD: mnp123
+    ports:
+      - "3307:3306"
+    volumes:
+      - mnp-data:/var/lib/mysql
+      - ./backend/database.sql:/docker-entrypoint-initdb.d/database.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mnp-data:
