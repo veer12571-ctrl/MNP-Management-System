@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.Locale;
 import java.util.Properties;
 
 /** JDBC connection factory. Credentials come from env vars or an untracked local properties file. */
@@ -64,16 +65,30 @@ public final class DatabaseConnection {
     static String withConnectionParams(String url) {
         if (url == null || url.trim().isEmpty()) return url;
         String base = url.trim();
-        if (!base.contains("?")) {
-            return base + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
-                    + "&characterEncoding=utf8&connectTimeout=5000";
+        StringBuilder result = new StringBuilder(base);
+        appendIfMissing(result, base, "sslMode", "PREFERRED");
+        appendIfMissing(result, base, "allowPublicKeyRetrieval", "true");
+        appendIfMissing(result, base, "serverTimezone", "UTC");
+        appendIfMissing(result, base, "characterEncoding", "utf8");
+        appendIfMissing(result, base, "connectTimeout", "5000");
+        return result.toString();
+    }
+
+    private static void appendIfMissing(StringBuilder url, String original, String key, String value) {
+        if (!hasQueryParam(original, key)) {
+            url.append(url.indexOf("?") < 0 ? "?" : "&").append(key).append("=").append(value);
         }
-        StringBuilder sb = new StringBuilder(base);
-        String[] required = {"allowPublicKeyRetrieval=true", "serverTimezone=UTC", "connectTimeout=5000"};
-        for (String param : required) {
-            if (!base.contains(param)) sb.append('&').append(param);
+    }
+
+    private static boolean hasQueryParam(String url, String key) {
+        int index = url.indexOf('?');
+        if (index < 0) return false;
+        String query = url.substring(index + 1).toLowerCase(Locale.ROOT);
+        String prefix = key.toLowerCase(Locale.ROOT) + "=";
+        for (String pair : query.split("&")) {
+            if (pair.startsWith(prefix)) return true;
         }
-        return sb.toString();
+        return false;
     }
 
     /** Never log credentials or a full JDBC URL that may embed them. */

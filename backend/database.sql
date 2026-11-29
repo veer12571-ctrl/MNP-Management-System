@@ -3,6 +3,7 @@
 -- New installations: mysql -u root -p < backend/database.sql
 -- Existing installations: run backend/migrations/001_upgrade.sql instead
 -- (this file uses CREATE TABLE IF NOT EXISTS and never drops existing data).
+-- Managed cloud/TiDB Cloud Starter: use backend/database.cloud.sql instead.
 -- ============================================================
 
 CREATE DATABASE IF NOT EXISTS mnp_system

@@ -4,9 +4,18 @@ const path = require("path");
 const root = path.resolve(__dirname, "..");
 const dist = path.join(root, "dist");
 const configured = (process.env.MNP_API_BASE_URL || "").trim();
+const isVercel = process.env.VERCEL === "1" || Boolean(process.env.VERCEL_ENV);
 
 if (configured && !/^https?:\/\//i.test(configured) && !configured.startsWith("/")) {
     throw new Error("MNP_API_BASE_URL must be an absolute http(s) URL or a root-relative path");
+}
+
+if (isVercel && !configured) {
+    throw new Error("MNP_API_BASE_URL must be set for Vercel builds");
+}
+
+if (isVercel && configured.startsWith("/")) {
+    throw new Error("MNP_API_BASE_URL must be an absolute backend URL on Vercel");
 }
 
 if (/^https?:\/\//i.test(configured)) {
@@ -14,6 +23,16 @@ if (/^https?:\/\//i.test(configured)) {
     if (parsed.username || parsed.password) {
         throw new Error("MNP_API_BASE_URL must not contain credentials");
     }
+    if (isVercel) {
+        const host = parsed.hostname.toLowerCase();
+        if (host === "localhost" || host === "::1" || host.endsWith(".localhost") || /^127\./.test(host)) {
+            throw new Error("MNP_API_BASE_URL must not point to localhost");
+        }
+    }
+}
+
+if (isVercel && /^http:\/\//i.test(configured)) {
+    throw new Error("MNP_API_BASE_URL must use https on Vercel");
 }
 
 const apiBase = (configured || "/api").replace(/\/+$/, "") || "/api";
