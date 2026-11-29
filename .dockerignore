@@ -6,6 +6,14 @@ backend/config.properties
 backend/*.log
 *.class
 *.log
+dist
+node_modules
+scripts
+package.json
+package-lock.json
+.vercel
+vercel.json
+tests
 .env
 .env.*
 !.env.example

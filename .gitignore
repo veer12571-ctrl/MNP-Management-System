@@ -6,6 +6,9 @@ out/
 target/
 bin/
 backup/
+dist/
+node_modules/
+package-lock.json
 
 # Deployment tooling
 .vercel/

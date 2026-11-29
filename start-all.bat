@@ -18,10 +18,13 @@ if errorlevel 1 (
   exit /b 1
 )
 
-echo [2/2] Starting server (website + API on one port)...
-start "MNP-Server (8080)" java -cp "classes;lib\mysql-connector-j-8.4.0.jar" MnpApplication 8080 ..
+set "APP_PORT=%PORT%"
+if "%APP_PORT%"=="" set "APP_PORT=8080"
 
-echo Done. Website and API: http://localhost:8080/
-echo Health: http://localhost:8080/api/health  DB health: http://localhost:8080/api/db-health
+echo [2/2] Starting server (website + API on one port)...
+start "MNP-Server (%APP_PORT%)" java -cp "classes;lib\mysql-connector-j-8.4.0.jar" MnpApplication %APP_PORT% ..
+
+echo Done. Website and API: http://localhost:%APP_PORT%/
+echo Health: http://localhost:%APP_PORT%/api/health  DB health: http://localhost:%APP_PORT%/api/db-health
 echo Set DB_URL / DB_USER / DB_PASS as environment variables, or create backend\config.properties.
 endlocal

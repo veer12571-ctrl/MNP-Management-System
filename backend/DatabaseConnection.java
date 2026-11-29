@@ -79,7 +79,8 @@ public final class DatabaseConnection {
     /** Never log credentials or a full JDBC URL that may embed them. */
     static String safeMessage(SQLException e) {
         String message = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
-        return message.replace(URL, "[jdbc-url]").replace(USER, "[user]");
+        String safe = message.replace(URL, "[jdbc-url]");
+        return USER == null || USER.isEmpty() ? safe : safe.replace(USER, "[user]");
     }
 
     private static String env(String name) {

@@ -31,11 +31,12 @@ public class ApiTests {
     }
 
     public static void main(String[] args) throws Exception {
-        String base = args.length > 0 ? args[0] : DEFAULT_BASE;
+        String base = args.length > 0 ? args[0]
+                : firstNonEmpty(System.getenv("MNP_TEST_BASE_URL"), DEFAULT_BASE);
         String adminUser = System.getenv("MNP_TEST_ADMIN_USER");
         String adminPass = System.getenv("MNP_TEST_ADMIN_PASS");
         if (adminUser == null || adminUser.isEmpty()) adminUser = "admin";
-        if (adminPass == null || adminPass.isEmpty()) adminPass = "admin123";
+        if (adminPass == null || adminPass.isEmpty()) adminPass = "Admin@1234";
 
         System.out.println("Testing API at " + base);
         Response health = request(base, "/health", "GET", null, null, null);
@@ -233,6 +234,10 @@ public class ApiTests {
         int end = start;
         while (end < json.length() && Character.isDigit(json.charAt(end))) end++;
         return json.substring(start, end);
+    }
+
+    static String firstNonEmpty(String first, String fallback) {
+        return first == null || first.trim().isEmpty() ? fallback : first.trim();
     }
 
     static void check(String name, boolean ok) {
