@@ -73,27 +73,8 @@
         <p>&copy; 2026 MNP Management System. All rights reserved.</p>
     </footer>
 
+    <script src="js/config.js"></script>
     <script src="js/script.js"></script>
-    <script>
-        // Show Dashboard/Logout when already logged in.
-        (function () {
-            if (localStorage.getItem("userId")) {
-                var nav = document.getElementById("home-nav");
-                if (nav) {
-                    nav.innerHTML =
-                        '<a href="index.html">Home</a>' +
-                        '<a href="dashboard.html">Dashboard</a>' +
-                        '<a href="track-request.html">Track</a>' +
-                        '<a href="login.html" id="logout-link">Logout</a>';
-                    var l = document.getElementById("logout-link");
-                    if (l) l.addEventListener("click", function () {
-                        localStorage.removeItem("userId");
-                        localStorage.removeItem("fullName");
-                    });
-                }
-            }
-        })();
-    </script>
 </body>
 
 </html>

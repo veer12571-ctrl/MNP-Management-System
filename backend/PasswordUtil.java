@@ -12,7 +12,7 @@ import javax.crypto.spec.PBEKeySpec;
  */
 public class PasswordUtil {
 
-    private static final int ITERATIONS = 65000;
+    private static final int ITERATIONS = 150000;
     private static final int KEY_LENGTH = 256; // bits
     private static final SecureRandom RANDOM = new SecureRandom();
 
@@ -60,6 +60,7 @@ public class PasswordUtil {
                 String[] parts = storedValue.split("\\$");
                 if (parts.length != 4) return false;
                 int iters = Integer.parseInt(parts[1]);
+                if (iters < 1000 || iters > 1000000) return false;
                 byte[] salt = Base64.getDecoder().decode(parts[2]);
                 byte[] expected = Base64.getDecoder().decode(parts[3]);
                 byte[] actual = pbkdf2(plainPassword, salt, iters);

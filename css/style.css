@@ -533,7 +533,140 @@ footer {
     font-size: 0.95rem;
 }
 
+/* --- Enhanced UI: accessibility, feedback and responsive navigation --- */
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.center {
+    text-align: center;
+}
+
+.muted a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.status.cancelled {
+    background-color: #e2e3e5;
+    color: #383d41;
+}
+
+.nav-user {
+    color: #dfe6f5;
+    margin-left: 20px;
+    font-size: 0.95rem;
+}
+
+.nav-toggle {
+    display: none;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+#toast-container {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: min(380px, calc(100vw - 40px));
+}
+
+.toast {
+    background-color: var(--white);
+    color: var(--text);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    animation: toast-in 0.2s ease-out;
+}
+
+.toast-error {
+    border-left-color: #dc3545;
+}
+
+.toast-out {
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+@keyframes toast-in {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.mnp-dialog {
+    border: none;
+    border-radius: var(--radius);
+    padding: 28px;
+    width: min(480px, calc(100vw - 32px));
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+}
+
+.mnp-dialog::backdrop {
+    background-color: rgba(10, 20, 45, 0.55);
+}
+
+.mnp-dialog h3 {
+    color: var(--primary);
+    margin-bottom: 16px;
+}
+
+.mnp-dialog .form-actions {
+    margin-top: 20px;
+}
+
+.history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.history-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #e8ebf3;
+}
+
+.btn.is-loading {
+    opacity: 0.75;
+    cursor: wait;
+}
+
+.btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
 @media (max-width: 768px) {
+    .nav-toggle {
+        display: inline-block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        padding-top: 8px;
+    }
+
+    .nav-links.nav-open {
+        display: flex;
+    }
+
     .stats-grid {
         grid-template-columns: 1fr 1fr;
     }

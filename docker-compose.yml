@@ -1,23 +1,20 @@
-# MNP Management System — optional Docker setup (MySQL only).
-# Backend still runs via start-all.bat / start-all.sh with DB_URL/DB_USER/DB_PASS pointed here.
-# Usage:
-#   docker compose up -d
-#   # then in backend/config.properties: db.url=jdbc:mysql://localhost:3307/mnp_system db.user=mnp db.pass=mnp123
-#   # or set env: DB_URL=jdbc:mysql://localhost:3307/mnp_system DB_USER=mnp DB_PASS=mnp123
+# Optional local MySQL only. Copy .env.example to .env and set real values.
+# The port is bound to 127.0.0.1 so the database is never exposed publicly.
 services:
   mysql:
     image: mysql:8.4
     container_name: mnp-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: root123
-      MYSQL_DATABASE: mnp_system
-      MYSQL_USER: mnp
-      MYSQL_PASSWORD: mnp123
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-mnp_system}
+      MYSQL_USER: ${MYSQL_USER:?set MYSQL_USER in .env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
     ports:
-      - "3307:3306"
+      - "127.0.0.1:${MYSQL_PORT:-3307}:3306"
     volumes:
       - mnp-data:/var/lib/mysql
-      - ./backend/database.sql:/docker-entrypoint-initdb.d/database.sql:ro
+      - ./backend/database.sql:/docker-entrypoint-initdb.d/01-database.sql:ro
+      - ./backend/migrations:/docker-entrypoint-initdb.d/migrations:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s

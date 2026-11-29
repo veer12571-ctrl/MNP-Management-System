@@ -1,0 +1,12 @@
+.git
+.gitignore
+backup
+backend/classes
+backend/config.properties
+backend/*.log
+*.class
+*.log
+.env
+.env.*
+!.env.example
+README.md

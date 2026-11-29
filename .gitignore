@@ -1,10 +1,15 @@
 # Build output / Java
 *.class
 *.log
+backend/classes/
 out/
 target/
 bin/
 backup/
+
+# Deployment tooling
+.vercel/
+.vercel-hidden/
 
 # IDE
 .idea/
